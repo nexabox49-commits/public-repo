@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Text Lens · Compare drafts</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+<body>
+<header><div class="wrap row">
+<strong><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="12"/><path d="M24 24l9 9M9 12h12M9 18h7"/></svg>Text Lens</strong>
+<span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Offline · No uploads</span>
+</div></header>
+<main class="wrap">
+<div class="row intro">
+<div><h1>Compare drafts</h1>See what changed and tidy up your revision.</div>
+<div class="buttons"><button id="sample">Try an example</button><button id="clear">Clear both</button></div>
+</div>
+<noscript>Enable JavaScript locally to compare drafts.</noscript>
+<div id="unsupported" hidden>This browser needs Intl.Segmenter. Open in a recent browser to compare drafts.</div>
+<div class="pair">
+<section>
+<div class="row"><label for="original">Original</label><button id="duplicate">Copy to revised →</button></div>
+<textarea id="original" dir="auto" spellcheck="false" placeholder="Paste or type your original text…"></textarea>
+<footer id="before"></footer>
+</section>
+<section>
+<div class="row"><label for="revised">Revised</label><button id="copy">Copy text</button></div>
+<textarea id="revised" dir="auto" spellcheck="false" placeholder="Paste a revision or start with a copy…"></textarea>
+<footer id="after"></footer>
+</section>
+</div>
+<div class="bar row">
+<label for="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l-1-2L15 6l3 3L5 22zM11 10l3 3M5 3v6M2 6h6M19 14v6M16 17h6M20 1v4M18 3h4"/></svg>Clean up revised</label>
+<select id="action">
+<option value="edges">Trim line edges</option>
+<option value="spaces">Collapse extra spaces</option>
+<option value="blanks">Reduce blank lines</option>
+</select>
+<button class="primary" id="preview">Preview cleanup</button>
+<button id="undo">↶ Undo cleanup</button>
+</div>
+<div id="notice" role="status"></div>
+<section class="result">
+<div class="row"><h2>Changes</h2><div class="counts" id="counts" aria-live="polite"></div>
+<label class="check"><input type="checkbox" id="marks"> Show whitespace</label></div>
+<div id="warning"></div>
+<div id="diff" dir="auto"></div>
+</section>
+<p>Text stays in this tab. Copy your revision before closing.</p>
+</main>
+<dialog aria-labelledby="title">
+<h2 id="title">Preview cleanup</h2>
+<p id="hint"></p>
+<p>Spaces · &nbsp; Tabs ⇥ &nbsp; Line breaks ↵</p>
+<div id="changes" dir="auto"></div>
+<div class="buttons"><button id="cancel">Cancel</button><button class="primary" id="apply">Apply to revised</button></div>
+</dialog>
+</body>
+</html>
